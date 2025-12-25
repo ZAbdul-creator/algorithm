@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Sentence Analyzer</h2>
+
+  <button onclick="analyzeSentence()">Analyze Sentence</button>
+
+  <p id="length"></p>
+  <p id="words"></p>
+  <p id="vowels"></p>
+
+  <script>
+    function analyzeSentence() {
+      let sentence = prompt("Enter a sentence ending with a dot (.)");
+
+      let length = 0;
+      let words = 1;
+      let vowels = 0;
+
+      for (let i = 0; i < sentence.length; i++) {
+        let char = sentence[i];
+
+        length++;
+
+        if (char === ' ') {
+          words++;
+        }
+
+        if ("aeiouAEIOU".includes(char)) {
+          vowels++;
+        }
+
+        if (char === '.') {
+          break;
+        }
+      }
+
+      document.getElementById("length").textContent =
+        "Length of sentence: " + length;
+
+      document.getElementById("words").textContent =
+        "Number of words: " + words;
+
+      document.getElementById("vowels").textContent =
+        "Number of vowels: " + vowels;
+    }
+  </script>
+</body>
+</html>
+
